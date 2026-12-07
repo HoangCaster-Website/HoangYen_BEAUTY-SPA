@@ -491,7 +491,6 @@
         if (!form) return;
 
         var dateInput = qs('#bookingDate', form);
-        var serviceInput = qs('#bookingService', form);
         var status = qs('#bookingStatus', form);
 
         function validateOpeningDay() {
@@ -523,19 +522,6 @@
             dateInput.addEventListener('change', validateOpeningDay);
             dateInput.addEventListener('input', validateOpeningDay);
         }
-
-        qsa('[data-booking-service]').forEach(function (link) {
-            link.addEventListener('click', function () {
-                var requestedService = this.getAttribute('data-booking-service');
-                if (!serviceInput || !requestedService) return;
-
-                var matchingOption = qsa('option', serviceInput).some(function (option) {
-                    return option.value === requestedService;
-                });
-
-                if (matchingOption) serviceInput.value = requestedService;
-            });
-        });
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();
